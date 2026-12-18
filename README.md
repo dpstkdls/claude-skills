@@ -17,16 +17,32 @@ git clone https://github.com/<you>/claude-skills.git
 ln -s "$(pwd)/claude-skills/anki-cards" ~/.claude/skills/anki-cards
 ```
 
-### anki-cards prerequisites
+## Setup: anki-cards
 
-- [Anki desktop](https://apps.ankiweb.net/) running
-- [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on (code `2055492159`)
+1. Install [Anki desktop](https://apps.ankiweb.net/):
 
-Verify:
+   ```bash
+   brew install --cask anki   # macOS
+   ```
 
-```bash
-curl -s localhost:8765 -X POST -d '{"action":"version","version":6}'
-```
+2. Install the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on:
+   - Open Anki → **Tools → Add-ons → Get Add-ons**
+   - Enter code `2055492159`, then restart Anki
+
+3. Verify (Anki must be running — AnkiConnect only works while it is open):
+
+   ```bash
+   curl -s localhost:8765 -X POST -d '{"action":"version","version":6}'
+   # → {"result": 6, "error": null}
+   ```
+
+### Usage
+
+With Anki running, just ask Claude Code in any session:
+
+> 오늘 배운 것 카드화해줘 / make anki cards from this session
+
+Claude extracts the learning points, shows you draft cloze cards for review, then pushes the approved ones to the `Dev` deck (created automatically; say e.g. "English 덱에 넣어줘" to target another deck). Duplicates are rejected by Anki and reported back.
 
 ## Layout
 
